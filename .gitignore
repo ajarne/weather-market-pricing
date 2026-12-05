@@ -1,4 +1,11 @@
 .env*
+!.env.example
+artifacts/
+*.db
+*.sqlite*
+*.log
+dist/
+*.tsbuildinfo
 *.pem
 *.key
 .DS_Store

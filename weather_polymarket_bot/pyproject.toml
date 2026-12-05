@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weather-polymarket-bot"
+version = "0.1.0"
+description = "Production-oriented Polymarket weather trading bot with GraphCast-style forecast adapters and conservative fractional Kelly sizing."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "OpenAI Codex" }]
+dependencies = [
+  "alembic>=1.14.0",
+  "airportsdata>=20260315",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "jupyter>=1.1.0",
+  "lxml>=5.3.0",
+  "numpy>=2.1.0",
+  "orjson>=3.10.0",
+  "pandas>=2.2.0",
+  "psycopg[binary]>=3.2.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.6.0",
+  "python-dateutil>=2.9.0",
+  "python-dotenv>=1.0.1",
+  "pyyaml>=6.0.2",
+  "scikit-learn>=1.5.0",
+  "scipy>=1.14.0",
+  "sqlalchemy>=2.0.36",
+  "typer>=0.12.5",
+  "uvicorn[standard]>=0.32.0",
+  "websockets>=13.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mypy>=1.13.0",
+  "pandas-stubs>=2.2.3.241126",
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+  "ruff>=0.8.0",
+  "types-python-dateutil>=2.9.0.20241206",
+  "types-PyYAML>=6.0.12.20240917",
+]
+
+[project.scripts]
+weather-polymarket-bot = "weather_polymarket_bot.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weather_polymarket_bot"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "RUF"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+pretty = true
+show_error_codes = true
+mypy_path = "src"

@@ -1,0 +1,161 @@
+discovery:
+  weather_patterns:
+    - highest temperature in
+    - max temperature in
+    - maximum temperature in
+  target_date: today
+  page_size: 100
+  max_pages: 20
+
+forecast:
+  interpolation_method: idw
+  lead_hours_default: 48
+  mock_temperature_bias_c: 0.0
+  allow_mock_fallback: true
+  station_buffer_degrees: 0.25
+
+risk:
+  bankroll_usd: 10000.0
+  kelly_fraction: 0.10
+  max_kelly_fraction: 0.25
+  max_position_fraction: 0.02
+  max_city_day_fraction: 0.05
+  max_total_exposure_fraction: 0.20
+  edge_policy: hybrid
+  min_edge_threshold: 0.03
+  min_net_ev_threshold: 0.0
+  standard_absolute_edge_floor: 0.01
+  cheap_tail_absolute_edge_floor: 0.005
+  min_relative_edge_threshold: 0.08
+  cheap_tail_min_relative_edge_threshold: 0.25
+  cheap_tail_price_cutoff: 0.10
+  low_uncertainty_std_c: 1.5
+  medium_uncertainty_std_c: 2.5
+  medium_uncertainty_multiplier: 1.5
+  high_uncertainty_multiplier: 2.0
+  coarse_uncertainty_multiplier: 1.5
+  min_orderbook_depth: 50.0
+  max_spread: 0.08
+  max_model_std_c: 4.0
+  min_minutes_to_resolution: 180
+  consensus_shrink: 0.20
+  fees_bps: 10.0
+  slippage_bps: 20.0
+
+simulation:
+  mode: trusted_only
+  hybrid_regime_mode: monitor_only
+  hybrid_small_size_scale: 0.10
+  probationary_mode: monitor_only
+  probationary_small_size_scale: 0.02
+  probationary_min_station_rows: 4
+  probationary_min_station_unique_dates: 3
+  probationary_min_regime_rows: 1
+  probationary_min_regime_unique_dates: 1
+  covered_low_confidence_mode: monitor_only
+  covered_low_confidence_small_size_scale: 0.01
+  covered_low_confidence_min_station_rows: 24
+  covered_low_confidence_min_station_unique_dates: 4
+  covered_low_confidence_min_regime_rows: 8
+  covered_low_confidence_min_regime_unique_dates: 3
+  require_calibrated_mode: true
+  allow_fallback_mode: false
+  require_trusted_station: true
+  require_trusted_regime: true
+  hybrid_regimes:
+    - KORD|24_48h
+    - KATL|24_48h
+    - KAUS|24_48h
+    - KDAL|24_48h
+  covered_low_confidence_regimes:
+    []
+
+market_making:
+  enabled: false
+  kill_switch: false
+  mode: dry_run
+  quoting_style: flexible
+  persist_signals_in_hot_loop: false
+  estimated_maker_rebate_bps: 0.0
+  allowed_regimes:
+    - RJTT|24_48h
+    - EDDM|12_24h
+  monitor_regimes:
+    - LTAC|12_24h
+  lane_quote_preference_by_regime:
+    RJTT|24_48h: two_sided_preferred
+    EDDM|12_24h: one_sided_preferred
+  maker_safety_margin_default: 0.008
+  maker_safety_margin_by_regime:
+    RJTT|24_48h: 0.005
+    EDDM|12_24h: 0.012
+  extreme_probability_low_threshold: 0.05
+  extreme_probability_high_threshold: 0.95
+  clean_two_sided_max_spread_default: 0.03
+  clean_two_sided_max_spread_by_regime:
+    RJTT|24_48h: 0.03
+    EDDM|12_24h: 0.015
+  inventory_skew_fraction: 0.30
+  fair_move_requote_threshold_default: 0.006
+  fair_move_requote_threshold_by_regime:
+    RJTT|24_48h: 0.006
+    EDDM|12_24h: 0.004
+  buffer_move_requote_threshold_default: 0.003
+  buffer_move_requote_threshold_by_regime:
+    RJTT|24_48h: 0.003
+    EDDM|12_24h: 0.002
+  forecast_refresh_interval_iterations: 6
+  tick_size: 0.001
+  min_quote_price: 0.001
+  max_quote_price: 0.999
+  max_quote_size_usd: 50.0
+  min_quote_size_usd: 5.0
+  quote_edge_scale: 0.05
+  max_inventory_per_outcome_usd: 100.0
+  max_inventory_per_lane_usd: 250.0
+  max_total_exposure_usd: 400.0
+  max_live_quotes: 24
+  size_uncertainty_shrink_high: 0.50
+  size_uncertainty_shrink_medium: 0.75
+  size_confidence_shrink_medium: 0.75
+  size_confidence_shrink_low: 0.50
+
+calibration:
+  min_station_history: 12
+  min_station_lead_history: 8
+  min_station_month_lead_history: 4
+  min_lead_time_history: 20
+  min_month_history: 20
+  min_walk_forward_train_dates: 7
+  walk_forward_test_dates: 1
+  walk_forward_step_dates: 1
+  high_confidence_std_c: 1.5
+  medium_confidence_std_c: 2.5
+  trusted_regime_max_below_threshold_rate: 0.25
+  trusted_regime_max_rmse_multiplier: 1.25
+  trusted_station_min_unique_dates: 8
+  trusted_regime_min_unique_dates: 6
+  trusted_station_max_rmse_c: 6.0
+  trusted_regime_max_rmse_c: 3.0
+  trusted_station_max_residual_std_c: 5.0
+  trusted_regime_max_residual_std_c: 2.5
+  trusted_station_max_bucket_log_loss: 1.60
+  trusted_regime_max_bucket_log_loss: 1.45
+  trusted_station_max_bucket_brier_score: 0.75
+  trusted_regime_max_bucket_brier_score: 0.65
+
+station_overrides:
+  LEMD:
+    station_code: LEMD
+    name: Adolfo Suarez Madrid-Barajas Airport Station
+    lat: 40.4722
+    lon: -3.5608
+    timezone: Europe/Madrid
+    source_page: https://www.wunderground.com/history/daily/es/madrid/LEMD
+  KORD:
+    station_code: KORD
+    name: Chicago O'Hare Intl Airport Station
+    lat: 41.9742
+    lon: -87.9073
+    timezone: America/Chicago
+    source_page: https://www.wunderground.com/history/daily/us/il/chicago/KORD
